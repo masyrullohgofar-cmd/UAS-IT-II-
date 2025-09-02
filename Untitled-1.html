@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Toko Sepatu Profesional</title>
+  <style>
+    /* CSS Reset */
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      background-color: #f9f9f9;
+      color: #333;
+    }
+   .slider {
+  position: relative;
+  width: 100%;
+  height: 400px;
+  overflow: hidden;
+}
+
+.slides {
+  display: flex;
+  width: 300%; /* karena 3 gambar */
+  height: 100%;
+  animation: slide 12s infinite;
+}
+
+.slides img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@keyframes slide {
+  0% { transform: translateX(0); }
+  33% { transform: translateX(-100%); }
+  66% { transform: translateX(-200%); }
+  100% { transform: translateX(0); }
+}
+
+.slider-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  text-align: center;
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+}
+
+
+    header h1 {
+      font-size: 3em;
+      margin-bottom: 0.2em;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+    }
+    header p {
+      font-size: 1.2em;
+      font-weight: 300;
+      text-shadow: 1px 1px 6px rgba(0,0,0,0.6);
+    }
+    nav {
+      background-color: #222;
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      padding: 15px 20px;
+      display: block;
+      font-weight: bold;
+      transition: background-color 0.3s ease;
+    }
+    nav a:hover {
+      background-color: #555;
+    }
+    main {
+      max-width: 1100px;
+      margin: 30px auto;
+      padding: 0 15px;
+    }
+    section {
+      margin-bottom: 40px;
+    }
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 25px;
+    }
+    .product {
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 1px 6px rgba(0,0,0,0.1);
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .product img {
+      width: 100%;
+      border-radius: 8px;
+      object-fit: cover;
+      height: 200px;
+      margin-bottom: 12px;
+    }
+    .product h3 {
+      margin: 0 0 10px 0;
+      font-size: 1.2em;
+      color: #222;
+    }
+    .product p.description {
+      flex-grow: 1;
+      font-size: 0.9em;
+      color: #666;
+      margin-bottom: 12px;
+    }
+    .product .price {
+      font-weight: bold;
+      font-size: 1.1em;
+      margin-bottom: 12px;
+      color: #4CAF50;
+    }
+    .product .quantity-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .product button {
+      background-color: #4CAF50;
+      border: none;
+      color: white;
+      font-size: 1.2em;
+      padding: 5px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 0.3s ease;
+    }
+    .product button:hover {
+      background-color: #45a049;
+    }
+    .product input[type="number"] {
+      width: 50px;
+      text-align: center;
+      font-size: 1em;
+      padding: 5px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    #cart {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 1px 8px rgba(0,0,0,0.1);
+    }
+    #cart h2 {
+      margin-top: 0;
+      margin-bottom: 15px;
+      font-size: 1.8em;
+      color: #222;
+    }
+    #cart-items {
+      max-height: 300px;
+      overflow-y: auto;
+      margin-bottom: 15px;
+    }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #ddd;
+      padding: 8px 0;
+      font-size: 0.95em;
+    }
+    .cart-item span {
+      flex: 1;
+    }
+    .cart-item .cart-quantity {
+      width: 40px;
+      text-align: center;
+    }
+    #cart-summary {
+      font-weight: bold;
+      font-size: 1.1em;
+      margin-bottom: 20px;
+      text-align: right;
+      color: #4CAF50;
+    }
+    #btn-checkout {
+      background-color: #2196F3;
+      color: white;
+      padding: 10px 25px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 1em;
+      width: 100%;
+      transition: background-color 0.3s ease;
+    }
+    #btn-checkout:hover {
+      background-color: #0b7dda;
+    }
+    #order-form {
+      display: none;
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 1px 8px rgba(0,0,0,0.1);
+      max-width: 400px;
+      margin: 40px auto 80px;
+    }
+    #order-form h2 {
+      margin-top: 0;
+      margin-bottom: 15px;
+      font-size: 1.8em;
+      color: #222;
+      text-align: center;
+    }
+    #order-form label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+      margin-top: 15px;
+    }
+    #order-form input, #order-form textarea {
+      width: 100%;
+      padding: 8px 10px;
+      font-size: 1em;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    #order-form textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+    #btn-submit-order {
+      margin-top: 20px;
+      background-color: #4CAF50;
+      border: none;
+      color: white;
+      padding: 12px 25px;
+      font-size: 1.1em;
+      border-radius: 5px;
+      cursor: pointer;
+      width: 100%;
+      transition: background-color 0.3s ease;
+    }
+    #btn-submit-order:hover {
+      background-color: #45a049;
+    }
+    footer {
+      background-color: #222;
+      color: white;
+      text-align: center;
+      padding: 15px 10px;
+      margin-top: 60px;
+    }
+    /* Responsive */
+    @media(max-width: 600px) {
+      header h1 {
+        font-size: 2em;
+      }
+      nav {
+        flex-direction: column;
+        gap: 10px;
+      }
+      .products {
+        grid-template-columns: 1fr;
+      }
+      #order-form {
+        width: 90%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="slider">
+  <div class="slides">
+    <img src="https://topscore.id/public/web/img/listing-banner.jpg" alt="Slide 1">
+    <img src="https://ortuseightdev.id/image-web-commerce/img/categoryimg/rn.jpg" alt="Slide 2">
+    <img src="https://www.specs.id/media/magestore/bannerslider/images/w/e/web_banner_src_-_flybird_prime_2.jpg" alt="Slide 3">
+    <img src="https://www.hoka.com/on/demandware.static/-/Sites/en_ID/dwaa137c9d/hoka_id/slots/homepage/proba-home-second-augt-2025-desktop.png" alt="Slide 4">
+    <img src="https://images.contentstack.io/v3/assets/bltd427b71c2e191abd/blt3ffb0dc0a5e13e7f/657829d6df3b8c2fd6c9370c/proper-running-form-desktop.png?format=webp&quality=80" alt="Slide 5">
+    <img src="https://topscore.id/public/web/img/listing-banner.jpg" alt="Slide 1">
+    <img src="https://ortuseightdev.id/image-web-commerce/img/categoryimg/rn.jpg" alt="Slide 2">
+    <img src="https://topsystem.id/api/category_slug/banner//1711097844.jpg" alt="Slide 3">
+  </div>
+  <div class="slider-overlay">
+    <h1>Toko Sepatu G-SPORT</h1>
+    <p>Sepatu berkualitas dengan harga terbaik untuk Anda</p>
+  </div>
+</div>
+
+
+<nav>
+  <a href="#products">Produk</a>
+  <a href="#cart">Keranjang</a>
+  <a href="#about">Tentang</a>
+  <a href="#contact">Kontak</a>
+</nav>
+
+<main>
+  <section id="products">
+    <h2>Produk Sepatu</h2>
+    <div class="products" id="product-list">
+      <!-- Produk akan dimunculkan di sini lewat JavaScript -->
+    </div>
+  </section>
+
+  <section id="cart">
+    <h2>Keranjang Belanja</h2>
+    <div id="cart-items">Keranjang Anda kosong</div>
+    <div id="cart-summary">Subtotal: Rp 0</div>
+    <button id="btn-checkout" disabled>Checkout</button>
+  </section>
+
+  <section id="about">
+    <h2>Tentang Toko Kami</h2>
+    <p>G-SPORTS: PUSAT SEPATU RUNNING
+</p>
+    <p>Saat ini sudah banyak toko online yang menjual perlengkapan olahraga, khususnya sepatu lari. Namun, tidak semua memberikan jaminan keaslian barang dan kualitas yang bisa dipertanggungjawabkan</p>
+    <p>Untuk menghindari produk palsu, lebih baik membeli  sepatu lari di toko online G-SPORTS.</p>
+    <p>Kami menyediakan beragam pilihan sepatu Running  jersey, kaos kaki, tas olahraga, hingga perlengkapan latihan yang bisa dibeli secara online dengan mudah dan aman.
+</p>
+<p>Mengapa toko online G-SPORTS adalah tempat yang tepat untuk membeli sepatu lari, jersey, kaos kaki, tas olahraga, dan perlengkapan latihan?</p>
+<p>Karena hanya di G-SPORTS Anda akan menemukan beragam pilihan  sepatu lari, serta perlengkapan latihan lainnya dengan kualitas tinggi dan harga yang murah serta terjangkau.
+</p>
+<p>Kami menawarkan koleksi lengkap, jaminan keaslian, dan produk asli original yang bisa Anda percaya.</p>
+<p>Tunggu apa lagi? Beli  sepatu lari asli original secara online di G-SPORTS sekarang!</p>
+    <p>Kami berkomitmen untuk memberikan pelayanan terbaik dan kepuasan pelanggan adalah prioritas utama kami.</p>
+  </section>
+
+  <video width="1000" height="600" autoplay muted loop poster="thumbnail.jpg">
+  <source src="https://bo.asics.co.id/media/video/2025_MYBMYM_Paid-Social_Brand-Film_16x9_30sec_V6_1.mp4" type="video/mp4">
+  Browser Anda tidak mendukung video.
+</video>
+
+
+  <section id="contact">
+    <h2>Kontak Kami</h2>
+    <p>Email: masyrullohgofar@gmail.com</p>
+    <p>Telepon: 0895-1672-9829</p>
+    <p>Alamat:Jl Dr.Djunjunan , BANDUNG</p>
+  </section>
+
+  <section id="order-form-section">
+    <form id="order-form">
+      <h2>Data Pemesan</h2>
+      <label for="fullname">Nama Lengkap</label>
+      <input type="text" id="fullname" name="fullname" required />
+      
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" required />
+      
+      <label for="phone">No. Telepon</label>
+      <input type="tel" id="phone" name="phone" required />
+      
+      <label for="address">Alamat Lengkap</label>
+      <textarea id="address" name="address" required></textarea>
+
+      <label for="address">ukuran sepatu</label>
+      <textarea id="address" name="address" required></textarea>
+
+      <label>Metode Pembayaran:</label><br>
+      <select required>
+        <option value="">--Pilih--</option>
+        <option value="transfer">Transfer Bank</option>
+        <option value="cod">Bayar di Tempat (COD)</option>
+        <option value="ewallet">E-Wallet (OVO, Dana, Gopay)</option>
+      </select><br><br>
+      
+      <button type="submit" id="btn-submit-order">Kirim Pesanan</button>
+    </form>
+  </section>
+</main>
+
+<footer>
+  &copy; 2025 Toko Sepatu G-SPORT. All rights reserved.
+</footer>
+
+<script>
+  const products = [
+    { id: 1, name: 'Sepatu Adizero Adios Pro 4', price: 4000000, img: 'https://www.tradeinn.com/f/14219/142195778/adidas-adizero-adios-pro-4-running-shoes.webp', desc: 'SEPATU RUNNING JARAK JAUH RINGAN YANG DIDESAIN UNTUK MEMECAHKAN REKOR' },
+    { id: 2, name: 'Sepatu Adizero Boston 13', price: 2500000, img: 'https://cdn.shopify.com/s/files/1/0129/6942/files/adidas-mens-adizero-boston-13-running-shoe-black-white_720x540.jpg', desc: 'Sepatu running ringan untuk latihan kecepatan dan persiapan kompetisi.' },
+    { id: 3, name: 'Sepatu Nike Alphafly 3', price: 4089000, img: 'https://static.nike.com/a/images/t_PDP_1728_v1/f_auto,q_auto:eco/a1919d1d-3bd8-47ae-9f83-2928dab2245c/AIR+ZOOM+ALPHAFLY+NEXT%25+3.png', desc: 'Alphafly paling ringan dan paling teruji yang pernah ada, divalidasi oleh pelari maraton elit dan didukung oleh Nike Air Zoom untuk membantu semua atlet mendobrak batasan dalam maraton, berapa pun kecepatannya.' },
+    { id: 4, name: 'Sepatu HOKA Mach X 2', price: 3299000, img: 'https://dms.deckers.com/hoka/image/upload/f_auto,q_auto,dpr_auto/b_rgb:f7f7f9/w_966/v1738637562/1155119-GFRT_1.png?_s=RAABAB0', desc: ' dirancang untuk pelari yang mencari sepatu super trainer berlapis untuk sesi latihan intensitas tinggi mereka. Dengan kombinasi upper anyaman yang bernapas, midsole berlapis PEBA, dan pelat Pebax, sepatu ini dapat digunakan untuk latihan harian, saat Anda membutuhkan dorongan ekstra, maupun lari yang lebih cepat..' },
+    { id: 5, name: 'Sepatu HYPERSONIC 2.0', price: 1599000, img: 'https://ortuseightdev.id/image-web-commerce/productimg/11040160_HYPERSONIC_2_0_-_CYAN_AQUAArtboard_1.jpg', desc: 'sepatu lari lokal inovatif dengan teknologi plat karbon penuh, dirancang untuk performa maksimal dalam mode latihan dan balapan (training-racing).' },
+    { id: 6, name: 'Sepatu SPECS ATMOZPHYR-BLACK/REGATTA', price: 549800, img: 'https://www.specs.id/media/catalog/product/s/p/spe1040086_1.jpg?optimize=high&bg-color=255,255,255&fit=bounds&height=1683&width=1683&canvas=1683:1683', desc: ' teman sempurna Anda untuk berlari sehari-hari, memadukan kenyamanan dan stabilitas dengan seimbang. ' },
+    { id: 7, name: 'Sepatu MILLS ENERPRO ZENITH ', price: 899000, img: 'https://mills.co.id/cdn/shop/files/5519-enerpro_zenith-06.png?v=1752489013&width=990', desc: 'Didesain dengan stabilitas dan sirkulasi yang baik untuk mendukung pelari competitive yang ingin menaikan performa dalam melahap long run dan race half marathon dan 10k.' },
+    { id: 8, name: 'Sepatu HYPERBLAST ENCORE', price: 599000, img: 'https://ortuseightdev.id/image-web-commerce/productimg/11040158_HYPERBLAST_ENCORE_-_CYAN_CAMOArtboard_1.jpg', desc: 'cocok untuk pemula, lari santai, atau lari pemulihan karena menawarkan kenyamanan tinggi dengan material midsole Cumulus Foam dan teknologi OrtShox' },
+    { id: 9, name: 'Sepatu HOKA Rocket X 2', price: 4499000, img: 'https://dms.deckers.com/hoka/image/upload/f_auto,q_auto,dpr_auto/b_rgb:f7f7f9/w_966/v1737999447/1127927-YZC_1.png?_s=RAABAB0', desc: 'Hoka memberikan midsole foam PEBA dual density yang ultra responsif, dipadukan bersama pelat serat karbon.' },
+    { id: 10, name: 'Sepatu AURORUN STRIDE SE BALI', price: 799900, img: 'https://910.id/cdn/shop/files/1_e35df5b7-6536-41f8-9732-1cb6071284a4.png?v=1754625300&width=1946', desc: 'untuk kebutuhan Daily Running.' }
+  ];
+
+  let cart = {};
+
+  const productListEl = document.getElementById('product-list');
+  const cartItemsEl = document.getElementById('cart-items');
+  const cartSummaryEl = document.getElementById('cart-summary');
+  const btnCheckout = document.getElementById('btn-checkout');
+  const orderForm = document.getElementById('order-form');
+
+  // Format angka ke rupiah
+  function formatRupiah(num) {
+    return 'Rp ' + num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  }
+
+  // Render produk di halaman
+  function renderProducts() {
+    productListEl.innerHTML = '';
+    products.forEach(product => {
+      const productEl = document.createElement('div');
+      productEl.className = 'product';
+      productEl.innerHTML = `
+        <img src="${product.img}" alt="${product.name}" />
+        <h3>${product.name}</h3>
+        <p class="description">${product.desc}</p>
+        <div class="price">${formatRupiah(product.price)}</div>
+        <div class="quantity-controls">
+          <button data-id="${product.id}" class="btn-minus">-</button>
+          <input type="number" min="0" value="${cart[product.id] || 0}" data-id="${product.id}" readonly />
+          <button data-id="${product.id}" class="btn-plus">+</button>
+        </div>
+
+        <label for="shoe-size">Pilih Ukuran Sepatu:</label>
+<select id="shoe-size" name="shoe-size">
+  <option value="34">34 (21.7 cm)</option>
+  <option value="35">35 (22.3 cm)</option>
+  <option value="36">36 (23 cm)</option>
+  <option value="37">37 (23.7 cm)</option>
+  <option value="38">38 (24.3 cm)</option>
+  <option value="39">39 (25 cm)</option>
+  <option value="40">40 (25.7 cm)</option>
+  <option value="41">41 (26.3 cm)</option>
+  <option value="42">42 (26.9 cm)</option>
+  <option value="43">43 (27.5 cm)</option>
+</select>
+
+      `;
+      productListEl.appendChild(productEl);
+    });
+  }
+
+  // Update keranjang belanja
+  function updateCart() {
+    let items = '';
+    let subtotal = 0;
+    const keys = Object.keys(cart).filter(id => cart[id] > 0);
+    if (keys.length === 0) {
+      cartItemsEl.textContent = 'Keranjang Anda kosong';
+      btnCheckout.disabled = true;
+      cartSummaryEl.textContent = 'Subtotal: Rp 0';
+      return;
+    }
+    keys.forEach(id => {
+      const product = products.find(p => p.id == id);
+      const qty = cart[id];
+      const totalPrice = product.price * qty;
+      subtotal += totalPrice;
+      items += `<div class="cart-item">
+        <span>${product.name} (${formatRupiah(product.price)} x ${qty})</span>
+        <span>${formatRupiah(totalPrice)}</span>
+      </div>`;
+    });
+    cartItemsEl.innerHTML = items;
+    cartSummaryEl.textContent = `Subtotal: ${formatRupiah(subtotal)}`;
+    btnCheckout.disabled = false;
+  }
+
+  // Handler tambah dan kurang jumlah pesanan
+  function handleQuantityChange(event) {
+    const target = event.target;
+    const id = target.dataset.id;
+    if (!id) return;
+    if (target.classList.contains('btn-plus')) {
+      cart[id] = (cart[id] || 0) + 1;
+    } else if (target.classList.contains('btn-minus')) {
+      if (cart[id] > 0) {
+        cart[id]--;
+      }
+    }
+    renderProducts();
+    updateCart();
+  }
+
+  // Inisialisasi
+  document.addEventListener('click', event => {
+    if (event.target.matches('.btn-plus') || event.target.matches('.btn-minus')) {
+      handleQuantityChange(event);
+    }
+  });
+
+  // Checkout button click: show form
+  btnCheckout.addEventListener('click', () => {
+    if (btnCheckout.disabled) return;
+    orderForm.style.display = 'block';
+    orderForm.scrollIntoView({ behavior: 'smooth' });
+  });
+
+  // Form submit
+  orderForm.addEventListener('submit', e => {
+    e.preventDefault();
+
+    const fullname = orderForm.fullname.value.trim();
+    const email = orderForm.email.value.trim();
+    const phone = orderForm.phone.value.trim();
+    const address = orderForm.address.value.trim();
+
+    if (!fullname || !email || !phone || !address) {
+      alert('Silakan lengkapi semua form data pemesan!');
+      return;
+    }
+    if (Object.keys(cart).filter(id => cart[id] > 0).length === 0) {
+      alert('Keranjang Anda kosong!');
+      return;
+    }
+
+    alert(`Terima kasih, ${fullname}. Pesanan Anda sudah diterima.\nKami akan menghubungi Anda segera.`);
+    
+    // Reset cart and form
+    cart = {};
+    renderProducts();
+    updateCart();
+    orderForm.reset();
+    orderForm.style.display = 'none';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // Render awal
+  renderProducts();
+  updateCart();
+</script>
+
+</body>
+</html>
